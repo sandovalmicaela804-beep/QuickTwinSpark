@@ -1,0 +1,96 @@
+services:
+
+  # =========================
+  # BASE DE DATOS
+  # =========================
+  mysql:
+    image: mysql:8.4
+    container_name: quick-twinspark-mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: quick_twinspark
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+    networks:
+      - red_datos
+
+
+  # =========================
+  # BACKEND
+  # =========================
+  backend:
+    build: ./backend
+    container_name: quick-twinspark-backend
+
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root123
+      DB_NAME: quick_twinspark
+
+    depends_on:
+      - mysql
+
+    networks:
+      - red_app
+      - red_datos
+
+
+  # =========================
+  # FRONTEND
+  # =========================
+  frontend:
+    build: ./frontend
+    container_name: quick-twinspark-frontend
+
+    networks:
+      - red_app
+
+
+  # =========================
+  # NGINX - PROXY INVERSO
+  # =========================
+  nginx:
+    image: nginx:alpine
+    container_name: quick-twinspark-nginx
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+
+    depends_on:
+      - frontend
+      - backend
+
+    networks:
+      - red_acceso
+      - red_app
+
+
+# =========================
+# VOLUMEN
+# =========================
+volumes:
+  mysql_data:
+
+
+# =========================
+# REDES
+# =========================
+networks:
+
+  red_acceso:
+    driver: bridge
+
+  red_app:
+    driver: bridge
+
+  red_datos:
+    driver: bridge

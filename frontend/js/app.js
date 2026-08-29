@@ -1,219 +1,226 @@
+// =========================================================
+// TWINSpark
+// LÓGICA DEL FRONTEND CONECTADA AL BACKEND
+// =========================================================
+
 
 // =========================================================
-// QUICKTWINSPARK
-// LÓGICA DEL FRONTEND
+// OBTENER PRODUCTOS DESDE LA API
 // =========================================================
 
+async function loadProducts() {
 
-// =========================================================
-// DATOS TEMPORALES DE PRODUCTOS
-// =========================================================
-//
-// Estos datos son provisionales.
-// Más adelante serán reemplazados por los datos
-// obtenidos desde el Backend Node.js + MySQL.
-//
-const products = [
-    {
-        id: 1,
-        name: "Arroz",
-        category: "Alimentos",
-        price: 12.50,
-        stock: 40,
-        sold: 120
-    },
-    {
-        id: 2,
-        name: "Aceite",
-        category: "Alimentos",
-        price: 18.00,
-        stock: 30,
-        sold: 95
-    },
-    {
-        id: 3,
-        name: "Leche",
-        category: "Lácteos",
-        price: 7.50,
-        stock: 50,
-        sold: 150
-    },
+    try {
 
-    {
-        id: 4,
-        name: "Pan",
-        category: "Panadería",
-        price: 5.00,
-        stock: 60,
-        sold: 200
-    },
+        // Pedir los productos al Backend a través de Nginx
+        const response = await fetch("/api/productos");
 
-    {
-        id: 5,
-        name: "Café",
-        category: "Bebidas",
-        price: 25.00,
-        stock: 20,
-        sold: 80
+        // Comprobar si ocurrió algún error
+        if (!response.ok) {
+            throw new Error("No se pudieron cargar los productos");
+        }
+
+        // Convertir la respuesta a JSON
+        const products = await response.json();
+
+        // Mostrar productos en la tabla
+        displayProducts(products);
+
+        // Actualizar el dashboard
+        updateDashboard(products);
+
+    } catch (error) {
+
+        console.error("Error:", error);
+
+        alert("No se pudieron cargar los productos desde el servidor.");
     }
+}
 
-];
 
 // =========================================================
 // MOSTRAR PRODUCTOS EN LA TABLA
 // =========================================================
-function displayProducts() {
-    // Obtener el cuerpo de la tabla
+
+function displayProducts(products) {
+
     const productsBody =
         document.getElementById("productsBody");
+
     // Limpiar contenido anterior
     productsBody.innerHTML = "";
-    // Recorrer todos los productos
+
+    // Recorrer los productos obtenidos desde MySQL
     products.forEach(product => {
-        // Crear una fila
-        const row =
-            document.createElement("tr");
-        // Crear las columnas
+
+        const row = document.createElement("tr");
+
         row.innerHTML = `
             <td>${product.id}</td>
-            <td>${product.name}</td>
-            <td>${product.category}</td>
-            <td>
-                Bs ${product.price.toFixed(2)}
-            </td>
+            <td>${product.nombre}</td>
+            <td>${product.categoria}</td>
+            <td>Bs ${Number(product.precio).toFixed(2)}</td>
             <td>${product.stock}</td>
-            <td>${product.sold}</td>
-
+            <td>${product.unidades_vendidas}</td>
         `;
-        // Agregar la fila a la tabla
+
         productsBody.appendChild(row);
+
     });
 }
+
+
 // =========================================================
 // ACTUALIZAR DASHBOARD
 // =========================================================
-function updateDashboard() {
-    // -----------------------------------------------------
+
+function updateDashboard(products) {
+
     // TOTAL DE PRODUCTOS
-    // -----------------------------------------------------
-    const totalProducts =
-        products.length;
-    // -----------------------------------------------------
+    const totalProducts = products.length;
+
+
     // PRECIO PROMEDIO
-    // -----------------------------------------------------
     const averagePrice =
         products.reduce(
             (sum, product) =>
-                sum + product.price,
+                sum + Number(product.precio),
             0
         ) / totalProducts;
-    // -----------------------------------------------------
+
+
     // PRODUCTO MÁS ECONÓMICO
-    // -----------------------------------------------------
     const cheapest =
         products.reduce(
             (min, product) =>
-                product.price < min.price
+                Number(product.precio) < Number(min.precio)
                     ? product
                     : min
         );
-    // -----------------------------------------------------
+
+
     // PRODUCTO MÁS COSTOSO
-    // -----------------------------------------------------
     const mostExpensive =
         products.reduce(
             (max, product) =>
-                product.price > max.price
+                Number(product.precio) > Number(max.precio)
                     ? product
                     : max
         );
-    // -----------------------------------------------------
+
+
     // STOCK TOTAL
-    // -----------------------------------------------------
     const totalStock =
         products.reduce(
             (sum, product) =>
-                sum + product.stock,
+                sum + Number(product.stock),
             0
         );
-    // -----------------------------------------------------
-    // MOSTRAR RESULTADOS EN EL HTML
-    // -----------------------------------------------------
+
+
+    // MOSTRAR RESULTADOS
     document.getElementById(
         "totalProducts"
-    ).textContent =
-        totalProducts;
+    ).textContent = totalProducts;
+
+
     document.getElementById(
         "averagePrice"
     ).textContent =
         `Bs ${averagePrice.toFixed(2)}`;
+
+
     document.getElementById(
         "cheapestProduct"
     ).textContent =
-        cheapest.name;
+        cheapest.nombre;
+
+
     document.getElementById(
         "mostExpensiveProduct"
     ).textContent =
-        mostExpensive.name;
+        mostExpensive.nombre;
+
+
     document.getElementById(
         "totalStock"
     ).textContent =
         totalStock;
+
+
     // =====================================================
     // 3 PRODUCTOS MÁS ECONÓMICOS
     // =====================================================
+
     const cheapestProducts =
         [...products]
             .sort(
                 (a, b) =>
-                    a.price - b.price
+                    Number(a.precio) - Number(b.precio)
             )
             .slice(0, 3);
+
+
     const cheapestList =
         document.getElementById(
             "cheapestProducts"
         );
+
+
     cheapestList.innerHTML = "";
+
+
     cheapestProducts.forEach(product => {
-        const li =
-            document.createElement("li");
+
+        const li = document.createElement("li");
+
         li.textContent =
-            `${product.name} — Bs ${product.price.toFixed(2)}`;
+            `${product.nombre} — Bs ${Number(product.precio).toFixed(2)}`;
 
         cheapestList.appendChild(li);
+
     });
+
+
     // =====================================================
     // 5 PRODUCTOS MÁS VENDIDOS
     // =====================================================
+
     const bestSellingProducts =
-
         [...products]
-
             .sort(
                 (a, b) =>
-                    b.sold - a.sold
+                    Number(b.unidades_vendidas) -
+                    Number(a.unidades_vendidas)
             )
-
             .slice(0, 5);
+
+
     const bestSellingList =
         document.getElementById(
             "bestSellingProducts"
         );
+
+
     bestSellingList.innerHTML = "";
+
+
     bestSellingProducts.forEach(product => {
-        const li =
-            document.createElement("li");
+
+        const li = document.createElement("li");
+
         li.textContent =
-            `${product.name} — ${product.sold} vendidos`;
+            `${product.nombre} — ${product.unidades_vendidas} vendidos`;
+
         bestSellingList.appendChild(li);
+
     });
+
 }
+
+
 // =========================================================
 // INICIAR APLICACIÓN
 // =========================================================
-function initializeApp() {
-    displayProducts();
-    updateDashboard();
-}
-// Ejecutar aplicación
-initializeApp();
+
+loadProducts();
