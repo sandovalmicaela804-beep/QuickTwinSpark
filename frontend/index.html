@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Configuración básica -->
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <!-- Título de la página -->
+    <title>QuickTwinSpark | Smart Product Analytics</title>
+    <!-- Archivo CSS -->
+    <link
+        rel="stylesheet"
+        href="css/styles.css"
+    >
+</head>
+<body>
+    <!-- =====================================================
+         HEADER / PRESENTACIÓN
+         ===================================================== -->
+
+    <header class="hero">
+        <!-- Fondo tecnológico -->
+        <div class="hero-grid"></div>
+        <!-- Efectos de iluminación -->
+        <div class="glow glow-turquoise"></div>
+        <div class="glow glow-blue"></div>
+        <div class="glow glow-purple"></div>
+        <!-- Contenido principal del encabezado -->
+        <div class="hero-content">
+            <!-- Identidad del proyecto -->
+            <div class="brand">
+                <span class="brand-dot"></span>
+                TWINSPARK
+                <span class="brand-line"></span>
+                SMART SYSTEM
+            </div>
+            <!-- Nombre de la aplicación -->
+            <h1>
+                Quick
+                <span>TwinSpark</span>
+            </h1>
+            <!-- Descripción -->
+            <p>
+                Consulta y análisis inteligente
+                de productos.
+            </p>
+            <!-- Estado del sistema -->
+            <div class="hero-status">
+                <span class="status-dot"></span>
+                Sistema de gestión y análisis
+            </div>
+        </div>
+    </header>
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+         ===================================================== -->
+
+    <main class="container">
+        <!-- =================================================
+             CATÁLOGO DE PRODUCTOS
+             ================================================= -->
+        <section class="section">
+            <!-- Encabezado de sección -->
+            <div class="section-header">
+                <div>
+                    <span class="section-label">
+                        PRODUCT CATALOG
+                    </span>
+                    <h2>
+                        Catálogo de productos
+                    </h2>
+                    <p>
+                        Productos disponibles
+                        en el sistema.
+                    </p>
+                </div>
+                <!-- Decoración -->
+                <div class="tech-decoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <!-- Tabla -->
+            <div class="table-container">
+                <table>
+                    <!-- Encabezados -->
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Vendidos</th>
+                        </tr>
+                    </thead>
+                    <!--
+                        JavaScript colocará aquí
+                        los productos.
+                    -->
+                    <tbody id="productsBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- =================================================
+             DASHBOARD
+             ================================================= -->
+
+        <section class="section">
+            <!-- Encabezado -->
+            <div class="section-header">
+                <div>
+                    <span class="section-label">
+                        DATA ANALYTICS
+                    </span>
+                    <h2>
+                        Dashboard
+                    </h2>
+                    <p>
+                        Indicadores calculados
+                        a partir de los productos.
+                    </p>
+                </div>
+            </div>
+            <!-- =================================================
+                 INDICADORES PRINCIPALES
+                 ================================================= -->
+
+            <div class="dashboard-grid">
+                <!-- TOTAL DE PRODUCTOS -->
+                <article class="metric-card">
+                    <div class="metric-icon turquoise">
+                        #
+                    </div>
+                    <div>
+                        <span class="metric-label">
+                            Total productos
+                        </span>
+                        <strong id="totalProducts">
+                            0
+                        </strong>
+                    </div>
+                </article>
+                <!-- PRECIO PROMEDIO -->
+                <article class="metric-card">
+                    <div class="metric-icon blue">
+                        $
+                    </div>
+                    <div>
+                        <span class="metric-label">
+                            Precio promedio
+                        </span>
+                        <strong id="averagePrice">
+                            Bs 0.00
+                        </strong>
+                    </div>
+                </article>
+                <!-- PRODUCTO MÁS ECONÓMICO -->
+                <article class="metric-card">
+                    <div class="metric-icon turquoise">
+                        ↓
+                    </div>
+                    <div>
+                        <span class="metric-label">
+                            Más económico
+                        </span>
+                        <strong id="cheapestProduct">
+                            —
+                        </strong>
+                    </div>
+                </article>
+                <!-- PRODUCTO MÁS COSTOSO -->
+                <article class="metric-card">
+                    <div class="metric-icon purple">
+                        ↑
+                    </div>
+                    <div>
+                        <span class="metric-label">
+                            Más costoso
+                        </span>
+                        <strong id="mostExpensiveProduct">
+                            —
+                        </strong>
+                    </div>
+                </article>
+                <!-- STOCK TOTAL -->
+                <article class="metric-card">
+                    <div class="metric-icon blue">
+                        ◈
+                    </div>
+                    <div>
+                        <span class="metric-label">
+                            Stock total
+                        </span>
+                        <strong id="totalStock">
+                            0
+                        </strong>
+                    </div>
+                </article>
+            </div>
+            <!-- =================================================
+                 ANÁLISIS DE PRODUCTOS
+                 ================================================= -->
+
+            <div class="analytics-grid">
+                <!-- 3 PRODUCTOS MÁS ECONÓMICOS -->
+                <article class="analytics-card">
+                    <div class="analytics-title">
+                        <div>
+                            <span class="mini-label">
+                                PRICE ANALYSIS
+                            </span>
+                            <h3>
+                                3 productos más económicos
+                            </h3>
+                        </div>
+                        <div class="analytics-icon turquoise">
+                            $
+                        </div>
+                    </div>
+                    <!--
+                        JavaScript generará
+                        la lista automáticamente.
+                    -->
+                    <ol id="cheapestProducts">
+                    </ol>
+                </article>
+                <!-- 5 PRODUCTOS MÁS VENDIDOS -->
+                <article class="analytics-card">
+                    <div class="analytics-title">
+                        <div>
+                            <span class="mini-label">
+                                SALES ANALYSIS
+                            </span>
+                            <h3>
+                                5 productos más vendidos
+                            </h3>
+                        </div>
+                        <div class="analytics-icon purple">
+                            ↗
+                        </div>
+                    </div>
+                    <!--
+                        JavaScript generará
+                        la lista automáticamente.
+                    -->
+                    <ol id="bestSellingProducts">
+                    </ol>
+                </article>
+            </div>
+        </section>
+    </main>
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer class="footer">
+        <div class="footer-line"></div>
+        <p>
+            <strong>QuickTwinSpark</strong>
+            · Smart Product Analytics
+        </p>
+        <span>
+            HTML · CSS · JavaScript · Node.js · MySQL
+        </span>
+    </footer>
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+    <script src="js/app.js"></script>
+</body>
+</html>
